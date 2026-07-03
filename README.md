@@ -6,7 +6,7 @@ A mini e-commerce web application built with React, TypeScript, and Vite. Produc
 
 **Repository:** https://github.com/codesmithy0/nua-frontend-assignment
 
-**Live site:** _Add your Vercel/Netlify URL here after deploying._
+**Live site:** https://nua-frontend-assignment1.vercel.app
 
 ## Setup
 
