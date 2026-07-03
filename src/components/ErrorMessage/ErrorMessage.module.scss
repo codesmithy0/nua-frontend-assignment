@@ -1,0 +1,38 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.container {
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-3xl;
+  text-align: center;
+}
+
+.message {
+  font-family: $font-display;
+  font-size: $font-size-lg;
+  font-style: italic;
+  color: $color-error;
+  max-width: 36ch;
+}
+
+.retryButton {
+  padding: $spacing-sm $spacing-lg;
+  background: transparent;
+  color: $color-primary;
+  @include stitched-border;
+  font-family: $font-display;
+  font-size: $font-size-base;
+  font-style: italic;
+  cursor: pointer;
+  transition: background-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    background: $color-primary;
+    color: $color-surface;
+    border-style: solid;
+  }
+
+  @include focus-ring;
+}

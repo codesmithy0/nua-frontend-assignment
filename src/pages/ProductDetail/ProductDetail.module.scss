@@ -1,0 +1,138 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.page {
+  padding: $spacing-xl 0 $spacing-3xl;
+}
+
+.container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: $spacing-2xl;
+  align-items: start;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+  }
+}
+
+.galleryCol {
+  position: sticky;
+  top: calc($navbar-height + $spacing-lg);
+
+  @include mobile {
+    position: static;
+  }
+}
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  padding-top: $spacing-md;
+}
+
+.brand {
+  font-family: $font-display;
+  font-size: $font-size-base;
+  font-style: italic;
+  color: $color-text-muted;
+}
+
+.name {
+  font-family: $font-display;
+  font-size: $font-size-2xl;
+  font-weight: 500;
+  line-height: 1.2;
+  color: $color-primary;
+
+  @include mobile {
+    font-size: $font-size-xl;
+  }
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-md;
+  padding-bottom: $spacing-md;
+  border-bottom: 1px dashed $color-border;
+}
+
+.price {
+  font-family: $font-body;
+  font-size: $font-size-xl;
+  font-weight: 500;
+}
+
+.originalPrice {
+  font-size: $font-size-base;
+  color: $color-text-muted;
+  text-decoration: line-through;
+}
+
+.description {
+  color: $color-text-muted;
+  line-height: 1.8;
+  font-size: $font-size-base;
+}
+
+.stockWarning {
+  font-family: $font-display;
+  font-size: $font-size-base;
+  font-style: italic;
+  color: $color-warning;
+}
+
+.soldOutMessage {
+  font-family: $font-display;
+  font-size: $font-size-base;
+  font-style: italic;
+  color: $color-error;
+}
+
+.purchaseRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  flex-wrap: wrap;
+  padding-top: $spacing-sm;
+}
+
+.addButton {
+  flex: 1;
+  min-width: 160px;
+  padding: $spacing-md $spacing-xl;
+  background: $color-primary;
+  color: $color-surface;
+  border: none;
+  font-family: $font-display;
+  font-size: $font-size-lg;
+  font-style: italic;
+  cursor: pointer;
+  transition: background-color $transition-fast, opacity $transition-fast;
+
+  &:hover:not(:disabled) {
+    background: $color-accent;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  @include focus-ring;
+}
+
+.addError {
+  color: $color-error;
+  font-size: $font-size-sm;
+  font-style: italic;
+}

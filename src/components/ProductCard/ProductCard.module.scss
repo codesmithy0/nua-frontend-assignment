@@ -1,0 +1,121 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: $color-surface;
+  @include stitched-border;
+  transition: border-color $transition-base;
+
+  &:hover {
+    border-color: $color-accent;
+  }
+}
+
+.imageLink {
+  display: block;
+}
+
+.imageWrapper {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: $color-highlight;
+  border-bottom: 1px dashed $color-border;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: $spacing-xl $spacing-lg;
+  filter: sepia(8%) contrast(96%);
+}
+
+.saleBadge {
+  @include stamp;
+  position: absolute;
+  bottom: $spacing-md;
+  left: $spacing-md;
+  padding: $spacing-xs $spacing-sm;
+  border: 1.5px dashed $color-stamp;
+  color: $color-stamp;
+  background: rgba($color-surface, 0.85);
+  transform: rotate(-6deg);
+}
+
+.content {
+  padding: $spacing-md $spacing-md $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  flex: 1;
+}
+
+.brand {
+  font-family: $font-display;
+  font-size: $font-size-sm;
+  font-style: italic;
+  color: $color-text-muted;
+}
+
+.nameLink {
+  display: block;
+}
+
+.name {
+  font-family: $font-display;
+  font-size: $font-size-lg;
+  font-weight: 500;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+  margin-top: $spacing-sm;
+  padding-top: $spacing-sm;
+  border-top: 1px dashed $color-border;
+}
+
+.price {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: 500;
+  color: $color-text;
+}
+
+.originalPrice {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  text-decoration: line-through;
+}
+
+.quickAdd {
+  margin-top: $spacing-md;
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  background: transparent;
+  color: $color-primary;
+  border: 1px dashed $color-border-dark;
+  font-family: $font-display;
+  font-size: $font-size-sm;
+  font-style: italic;
+  cursor: pointer;
+  transition: background-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    background: $color-primary;
+    color: $color-surface;
+    border-style: solid;
+  }
+
+  @include focus-ring;
+}

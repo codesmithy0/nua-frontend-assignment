@@ -1,0 +1,82 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.page {
+  padding-bottom: $spacing-2xl;
+}
+
+.hero {
+  padding: $spacing-3xl 0 $spacing-2xl;
+  text-align: center;
+}
+
+.heroInner {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+}
+
+.eyebrow {
+  font-family: $font-display;
+  font-size: $font-size-lg;
+  font-style: italic;
+  color: $color-accent;
+  margin-bottom: $spacing-sm;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: $font-size-3xl;
+  font-weight: 500;
+  line-height: 1.1;
+  color: $color-primary;
+  letter-spacing: -0.01em;
+
+  @include mobile {
+    font-size: $font-size-2xl;
+  }
+}
+
+.rule {
+  @include ink-rule;
+  margin: $spacing-lg auto;
+  max-width: 64px;
+}
+
+.subtitle {
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  letter-spacing: 0.04em;
+}
+
+.container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-xl $spacing-lg;
+
+  @include desktop {
+    > *:nth-child(3n + 2) {
+      margin-top: $spacing-xl;
+    }
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-md;
+
+    > *:nth-child(3n + 2) {
+      margin-top: 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}

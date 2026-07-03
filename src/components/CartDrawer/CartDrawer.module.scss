@@ -1,0 +1,231 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(61, 43, 31, 0.3);
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity $transition-base, visibility $transition-base;
+}
+
+.overlayVisible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: $drawer-width;
+  max-width: 100vw;
+  background: $color-surface;
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform $transition-base;
+  border-left: 1px dashed $color-border;
+}
+
+.drawerOpen {
+  transform: translateX(0);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-lg;
+  border-bottom: 1px dashed $color-border;
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: $font-size-xl;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.closeButton {
+  @include button-reset;
+  font-family: $font-display;
+  font-size: $font-size-base;
+  font-style: italic;
+  color: $color-text-muted;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+
+  @include focus-ring;
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-md $spacing-lg;
+}
+
+.empty {
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-lg;
+  height: 240px;
+}
+
+.emptyText {
+  font-family: $font-display;
+  font-size: $font-size-lg;
+  font-style: italic;
+  color: $color-text-muted;
+}
+
+.shopLink {
+  @include button-reset;
+  font-family: $font-display;
+  font-size: $font-size-base;
+  font-style: italic;
+  color: $color-accent;
+  border-bottom: 1px dashed $color-accent;
+  padding-bottom: 2px;
+
+  @include focus-ring;
+}
+
+.itemList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.item {
+  display: flex;
+  gap: $spacing-md;
+  padding-bottom: $spacing-lg;
+  border-bottom: 1px dashed $color-border;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.itemImage {
+  width: 68px;
+  height: 84px;
+  object-fit: contain;
+  background: $color-highlight;
+  @include stitched-border;
+  flex-shrink: 0;
+  padding: $spacing-xs;
+  filter: sepia(8%) contrast(96%);
+}
+
+.itemDetails {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemName {
+  font-family: $font-display;
+  font-size: $font-size-base;
+  font-weight: 500;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.itemVariant {
+  font-size: $font-size-sm;
+  font-style: italic;
+  color: $color-text-muted;
+  margin-top: 4px;
+}
+
+.itemPrice {
+  font-size: $font-size-sm;
+  font-weight: 500;
+  margin-top: $spacing-xs;
+}
+
+.itemActions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-top: $spacing-sm;
+}
+
+.removeButton {
+  @include button-reset;
+  font-family: $font-display;
+  font-size: $font-size-sm;
+  font-style: italic;
+  color: $color-text-muted;
+
+  &:hover {
+    color: $color-error;
+  }
+
+  @include focus-ring;
+}
+
+.footer {
+  padding: $spacing-lg;
+  border-top: 1px dashed $color-border;
+  flex-shrink: 0;
+  background: $color-bg;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  margin-bottom: $spacing-sm;
+}
+
+.grandTotal {
+  font-family: $font-display;
+  font-size: $font-size-lg;
+  font-weight: 500;
+  color: $color-text;
+  margin-bottom: $spacing-sm;
+  padding-top: $spacing-sm;
+  border-top: 1px dashed $color-border;
+}
+
+.shippingNote {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: $color-text-muted;
+  margin-bottom: $spacing-md;
+}
+
+.checkoutButton {
+  width: 100%;
+  padding: $spacing-md;
+  background: $color-primary;
+  color: $color-surface;
+  border: none;
+  font-family: $font-display;
+  font-size: $font-size-lg;
+  font-style: italic;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background: $color-accent;
+  }
+
+  @include focus-ring;
+}

@@ -1,0 +1,68 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.mainImage {
+  aspect-ratio: 4 / 5;
+  background: $color-highlight;
+  @include stitched-border;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: $spacing-xl;
+  filter: sepia(8%) contrast(96%);
+}
+
+.thumbnails {
+  display: flex;
+  gap: $spacing-sm;
+
+  @include mobile {
+    overflow-x: auto;
+    padding-bottom: $spacing-xs;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      height: 2px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $color-border;
+    }
+  }
+}
+
+.thumbnail {
+  @include button-reset;
+  flex-shrink: 0;
+  width: 60px;
+  height: 72px;
+  @include stitched-border;
+  overflow: hidden;
+  background: $color-highlight;
+  transition: border-color $transition-fast;
+
+  @include focus-ring;
+}
+
+.thumbnailActive {
+  border-color: $color-primary;
+  border-style: solid;
+}
+
+.thumbImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: $spacing-xs;
+  filter: sepia(8%) contrast(96%);
+}

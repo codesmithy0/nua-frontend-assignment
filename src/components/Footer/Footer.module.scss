@@ -1,0 +1,40 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  margin-top: auto;
+  padding: $spacing-2xl 0 $spacing-xl;
+  border-top: 1px dashed $color-border;
+}
+
+.inner {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+  text-align: center;
+}
+
+.note {
+  font-family: $font-display;
+  font-size: $font-size-lg;
+  font-style: italic;
+  font-weight: 400;
+  color: $color-text-muted;
+  line-height: 1.5;
+}
+
+.signoff {
+  color: $color-accent;
+}
+
+.rule {
+  @include ink-rule;
+  margin: $spacing-lg auto;
+  max-width: 120px;
+}
+
+.fine {
+  font-size: 0.75rem;
+  color: $color-text-muted;
+  letter-spacing: 0.02em;
+}

@@ -1,0 +1,31 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.container {
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-3xl;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 1px dashed $color-border;
+  border-top-color: $color-accent;
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+}
+
+.message {
+  font-family: $font-display;
+  font-size: $font-size-base;
+  font-style: italic;
+  color: $color-text-muted;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

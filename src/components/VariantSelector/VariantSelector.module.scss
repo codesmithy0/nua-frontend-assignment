@@ -1,0 +1,95 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.selector {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.label {
+  font-family: $font-display;
+  font-size: $font-size-base;
+  font-style: italic;
+  color: $color-text-muted;
+}
+
+.colorSwatches {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  @include button-reset;
+  width: 28px;
+  height: 28px;
+  border: 1px solid $color-border;
+  transition: box-shadow $transition-fast;
+
+  &:hover {
+    box-shadow: inset 0 0 0 1px $color-primary;
+  }
+
+  @include focus-ring;
+}
+
+.swatchActive {
+  box-shadow: inset 0 0 0 2px $color-primary;
+}
+
+.sizeButtons {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+}
+
+.sizeButton {
+  @include button-reset;
+  position: relative;
+  min-width: 40px;
+  padding: $spacing-sm $spacing-md;
+  @include stitched-border;
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+  }
+
+  @include focus-ring;
+}
+
+.sizeActive {
+  border-color: $color-primary;
+  border-style: solid;
+  background: $color-primary;
+  color: $color-surface;
+}
+
+.sizeSoldOut {
+  opacity: 0.35;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.sizeLowStock {
+  border-color: $color-warning;
+}
+
+.lowStockLabel {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  font-family: $font-display;
+  font-size: 0.625rem;
+  font-style: italic;
+  color: $color-warning;
+}

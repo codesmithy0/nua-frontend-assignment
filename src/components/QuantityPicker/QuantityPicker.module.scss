@@ -1,0 +1,52 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.picker {
+  display: inline-flex;
+  align-items: center;
+  @include stitched-border;
+}
+
+.small {
+  .button {
+    width: 26px;
+    height: 28px;
+    font-size: $font-size-sm;
+  }
+
+  .value {
+    min-width: 28px;
+    font-size: $font-size-sm;
+  }
+}
+
+.button {
+  @include button-reset;
+  @include flex-center;
+  width: 34px;
+  height: 38px;
+  font-size: $font-size-lg;
+  color: $color-text;
+  transition: background-color $transition-fast;
+
+  &:hover:not(:disabled) {
+    background: $color-highlight;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  @include focus-ring;
+}
+
+.value {
+  min-width: 34px;
+  text-align: center;
+  font-family: $font-display;
+  font-size: $font-size-base;
+  border-left: 1px dashed $color-border;
+  border-right: 1px dashed $color-border;
+  padding: 0 $spacing-xs;
+}

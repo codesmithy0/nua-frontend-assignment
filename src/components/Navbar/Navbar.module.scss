@@ -1,0 +1,93 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: $navbar-height;
+  background: rgba($color-bg, 0.92);
+  backdrop-filter: blur(4px);
+  border-bottom: 1px dashed $color-border;
+  z-index: 100;
+}
+
+.container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: $font-display;
+  font-size: $font-size-xl;
+  font-weight: 600;
+  font-style: italic;
+  color: $color-primary;
+  letter-spacing: 0.01em;
+}
+
+.dot {
+  font-style: normal;
+  color: $color-accent;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xl;
+}
+
+.navLink {
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.cartButton {
+  @include button-reset;
+  position: relative;
+  @include flex-center;
+  width: 40px;
+  height: 40px;
+  color: $color-primary;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-accent;
+  }
+
+  @include focus-ring;
+}
+
+.cartIcon {
+  width: 22px;
+  height: 22px;
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background: $color-accent;
+  color: $color-surface;
+  font-family: $font-body;
+  font-size: 0.625rem;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 16px;
+  text-align: center;
+}
